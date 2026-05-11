@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoworkRent — Твій ідеальний простір</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">✨ CoworkRent</div>
+        <nav>
+            <button id="theme-toggle" class="theme-btn" title="Змінити тему">🌙</button>
+            <a href="index.html" class="active">Головна</a>
+            <a href="cabinet.html">Особистий кабінет</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Твій офіс там, де ти</h1>
+            <p>Бронюй професійні коворкінги в Ірпені та Хмільнику зі 100% енергонезалежністю.</p>
+        </section>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Пошук за назвою, описом або містом...">
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Всі локації</button>
+            <button class="filter-btn" data-filter="openspace">Оупен-спейс</button>
+            <button class="filter-btn" data-filter="meeting">Переговорки</button>
+        </div>
+        
+        <section class="coworking-list" id="coworkingList">
+            
+            <div class="card" data-category="openspace">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Нейрон">
+                </div>
+                <div class="card-content">
+                    <h2>IT-Хаб "Нейрон"</h2>
+                    <p>Ірпінь. Гігабітний інтернет, кава та тиша.</p>
+                    <p class="price">350 грн / день</p>
+                    <button onclick="openModal('IT-Хаб \'Нейрон\'')">Забронювати</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="meeting">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1572025442646-866d16c84a54?auto=format&fit=crop&w=600&q=80" alt="Creative Space">
+                </div>
+                <div class="card-content">
+                    <h2>Creative Space</h2>
+                    <p>Ірпінь. Закрита переговорка на 6 осіб.</p>
+                    <p class="price">400 грн / год</p>
+                    <button onclick="openModal('Creative Space (Переговорка)')">Забронювати</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="openspace">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1524813686514-a57563d77965?auto=format&fit=crop&w=600&q=80" alt="Гараж 2.0">
+                </div>
+                <div class="card-content">
+                    <h2>Гараж 2.0</h2>
+                    <p>Ірпінь. Бюджетний простір для продуктивної роботи.</p>
+                    <p class="price">150 грн / день</p>
+                    <button onclick="openModal('Гараж 2.0 (Економ)')">Забронювати</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="openspace">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="Sky">
+                </div>
+                <div class="card-content">
+                    <h2>Lounge Zone "Sky"</h2>
+                    <p>Ірпінь. Комфортні дивани та панорамний вид.</p>
+                    <p class="price">250 грн / день</p>
+                    <button onclick="openModal('Lounge Zone \'Sky\'')">Забронювати</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="openspace">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=80" alt="Хмільник">
+                </div>
+                <div class="card-content">
+                    <h2>WorkBox "Хмільник"</h2>
+                    <p>Хмільник. Нова філія з повною енергонезалежністю.</p>
+                    <p class="price">200 грн / день</p>
+                    <button onclick="openModal('WorkBox \'Хмільник\'')">Забронювати</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="meeting">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80" alt="Cyber Area">
+                </div>
+                <div class="card-content">
+                    <h2>Cyber Area</h2>
+                    <p>Ірпінь. Зона для стрімів та геймінг-сесій.</p>
+                    <p class="price">500 грн / год</p>
+                    <button onclick="openModal('Cyber Area')">Забронювати</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="about-section">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="badge">Про проєкт</span>
+                    <h2>Простір для твоїх ідей</h2>
+                    <p><b>CoworkRent</b> — це не просто офіс. Ми створюємо умови, за яких ваша робота не залежить від зовнішніх обставин.</p>
+                    <div class="about-stats">
+                        <div class="stat-item"><span class="stat-number">6</span><p>Локацій</p></div>
+                        <div class="stat-item"><span class="stat-number">200+</span><p>Клієнтів</p></div>
+                        <div class="stat-item"><span class="stat-number">24/7</span><p>Доступ</p></div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=800&q=80" alt="Атмосфера коворкінгу">
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-weight: 800;">Ми на карті</h2>
+            <div id="map"></div>
+        </section>
+
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <span class="badge">Контакти</span>
+                    <h2>Залишилися питання?</h2>
+                    <p>Напишіть нам, і ми допоможемо обрати найкращий варіант під ваші потреби.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method-item"><span>📍 Адреса:</span><p>Ірпінь, Центральна 14</p></div>
+                        <div class="contact-method-item"><span>📞 Телефон:</span><p>+380 99 123 45 67</p></div>
+                    </div>
+                </div>
+                <div class="contact-form-card">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label>Ваше ім'я</label>
+                            <input type="text" id="contactName" placeholder="Михайло" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="contactEmail" placeholder="example@mail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Повідомлення</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Чим ми можемо допомогти?" required></textarea>
+                        </div>
+                        <button type="submit">Надіслати повідомлення</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="bookingModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="step1">
+                <h2>Бронювання</h2>
+                <p id="modalSpaceName" style="font-weight: 700; color: var(--primary); margin: 1rem 0;"></p>
+                <div class="form-group"><label>Дата:</label><input type="date" id="bookDate"></div>
+                <div class="form-group"><label>Час:</label><input type="time" id="bookTime"></div>
+                <button onclick="goToCheckout()">Далі</button>
+            </div>
+            <div id="step2" class="hidden">
+                <h2>Оплата</h2>
+                <div class="order-summary">
+                    <p>Місце: <span id="summarySpace"></span></p>
+                    <p>Час: <span id="summaryDate"></span></p>
+                    <p class="total-price">Разом: <span id="summaryPrice"></span> грн</p>
+                </div>
+                <div class="payment-methods">
+                    <div class="pay-option" onclick="processFakePayment('Apple Pay')">📱 Apple Pay</div>
+                    <div class="pay-option" onclick="processFakePayment('Картка')">💳 Банківська картка</div>
+                </div>
+                <button class="back-link" onclick="backToStep1()">← Повернутися до вибору часу</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CoworkRent. Проєкт для портфоліо Михайла Горобця.</p>
+        <p>Ірпінь / Хмільник</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

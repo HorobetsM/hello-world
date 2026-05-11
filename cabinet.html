@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій кабінет - CoworkRent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">✨ CoworkRent</div>
+        <nav style="display: flex; align-items: center; gap: 20px;">
+            <button id="theme-toggle" class="theme-btn" title="Змінити тему">🌙</button>
+            
+            <a href="index.html">Головна</a>
+            <a href="cabinet.html" class="active">Особистий кабінет</a>
+        </nav>
+    </header>
+
+    <main class="cabinet-main">
+        <div class="cabinet-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h1>Мої бронювання</h1>
+                <p id="userEmailDisplay" style="color: var(--text-muted);"></p>
+            </div>
+            <button onclick="logout()" class="cancel-btn">Вийти з акаунта</button>
+        </div>
+        
+        <section id="bookings-list" class="bookings-container">
+            </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CoworkRent. Проєкт для портфоліо Михайла Горобця.</p>
+        <p>Ірпінь / Хмільник</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

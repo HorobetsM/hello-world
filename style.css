@@ -1,0 +1,336 @@
+/* =========================================
+   1. ДИЗАЙН-СИСТЕМА ТА ЗМІННІ (SaaS Style)
+   ========================================= */
+:root {
+    /* Світла тема - М'які кольори для комфорту очей */
+    --bg-color: #f1f5f9;       /* Slate 100 */
+    --text-main: #1e293b;      /* Slate 800 (замість чорного) */
+    --text-muted: #64748b;     /* Slate 500 */
+    --primary: #4f46e5;        /* Сучасний Indigo */
+    --primary-hover: #4338ca;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --header-bg: rgba(255, 255, 255, 0.85);
+    
+    /* Глибина та Тіні */
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode {
+    /* Темна тема - Deep Space */
+    --bg-color: #020617;       /* Slate 950 */
+    --text-main: #f8fafc;      /* Slate 50 */
+    --text-muted: #94a3b8;     /* Slate 400 */
+    --card-bg: #0f172a;        /* Slate 900 */
+    --border-color: #1e293b;   /* Slate 800 */
+    --header-bg: rgba(2, 6, 23, 0.85);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+   2. БАЗОВІ НАЛАШТУВАННЯ
+   ========================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* =========================================
+   3. ШАПКА ТА СКЛЯНИЙ ЕФЕКТ
+   ========================================= */
+header {
+    position: sticky;
+    top: 0;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+nav { display: flex; align-items: center; gap: 2rem; }
+nav a { 
+    color: var(--text-muted); 
+    font-weight: 500;
+    transition: var(--transition); 
+}
+nav a:hover, nav a.active { color: var(--primary); }
+
+.theme-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    font-size: 1.1rem;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+}
+.theme-btn:hover { transform: scale(1.1); box-shadow: var(--shadow-md); }
+
+/* =========================================
+   4. HERO ТА ФІЛЬТРАЦІЯ
+   ========================================= */
+main { padding: 2rem 5%; max-width: 1240px; margin: 0 auto; flex-grow: 1; width: 100%; }
+
+.hero { 
+    text-align: center; 
+    margin: 4rem 0;
+    background: radial-gradient(circle at top, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
+}
+.hero h1 { 
+    font-size: clamp(2.2rem, 6vw, 3.8rem); 
+    font-weight: 800; 
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+}
+.hero p { color: var(--text-muted); font-size: 1.2rem; }
+
+.search-container { margin: 2.5rem 0; text-align: center; }
+#searchInput {
+    width: 100%;
+    max-width: 640px;
+    padding: 18px 30px;
+    border: 2px solid var(--border-color);
+    border-radius: 100px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    box-shadow: var(--shadow-md);
+    outline: none;
+    transition: var(--transition);
+}
+#searchInput:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 5px rgba(79, 70, 229, 0.15);
+}
+
+.filters { display: flex; justify-content: center; gap: 12px; margin-bottom: 4rem; flex-wrap: wrap; }
+.filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 24px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-main);
+    width: auto !important; /* ЗАХИСТ ВІД РОЗТЯГУВАННЯ */
+    transition: var(--transition);
+}
+.filter-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+.filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* =========================================
+   5. СІТКА ЛОКАЦІЙ (КАРТКИ)
+   ========================================= */
+.coworking-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+.card:hover { transform: translateY(-12px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+
+.card-img { height: 220px; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+.card:hover .card-img img { transform: scale(1.1); }
+
+.card-content { padding: 2rem; flex-grow: 1; }
+.card-content h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+.price { font-weight: 800; color: var(--primary); font-size: 1.4rem; margin: 1.5rem 0; }
+
+/* =========================================
+   6. СЕКЦІЯ ПРО НАС
+   ========================================= */
+.about-section { padding: 6rem 0; margin: 4rem 0; }
+.about-content { 
+    display: grid; 
+    grid-template-columns: 1.2fr 1fr; 
+    gap: 4rem; 
+    align-items: center; 
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.about-text h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+
+.about-stats { 
+    display: flex; 
+    gap: 3rem; 
+    margin-top: 3rem; 
+    padding-top: 2rem; 
+    border-top: 1px solid var(--border-color); 
+}
+.stat-number { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
+.stat-label { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+
+.about-image img { 
+    width: 100%; 
+    border-radius: 32px; 
+    box-shadow: var(--shadow-lg); 
+    transform: rotate(2deg); 
+    transition: var(--transition); 
+}
+.about-image img:hover { transform: rotate(0deg) scale(1.02); }
+
+/* =========================================
+   7. СЕКЦІЯ КОНТАКТІВ
+   ========================================= */
+.contact-section { padding: 6rem 0; }
+.contact-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+
+.contact-form-card {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-main);
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    transition: var(--transition);
+}
+.form-group textarea:focus { border-color: var(--primary); }
+
+/* =========================================
+   8. КНОПКИ ТА МОДАЛЬНІ ВІКНА
+   ========================================= */
+button {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    width: 100%; /* Тільки для кнопок у картках/формах */
+}
+button:hover { transform: scale(1.02); box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4); }
+
+.cancel-btn { background: var(--danger); width: auto !important; }
+.cancel-btn:hover { background: var(--danger-hover); box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.3); }
+
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(2, 6, 23, 0.7);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 2000; backdrop-filter: blur(8px);
+}
+.modal.hidden { display: none !important; }
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 3rem; border-radius: 28px;
+    width: 90%; max-width: 480px;
+    position: relative; text-align: center;
+}
+
+.order-summary { 
+    background: rgba(79, 70, 229, 0.05); 
+    padding: 1.5rem; 
+    border-radius: 18px; 
+    margin-bottom: 2rem; 
+    text-align: left; 
+}
+.pay-option {
+    border: 2px solid var(--border-color);
+    padding: 16px; border-radius: 16px;
+    cursor: pointer; margin-bottom: 12px;
+    transition: var(--transition);
+}
+.pay-option:hover { border-color: var(--primary); background: rgba(79, 70, 229, 0.05); }
+
+/* =========================================
+   9. КАРТА, TOAST ТА ФУТЕР
+   ========================================= */
+#map { height: 450px; border-radius: 24px; margin-top: 4rem; z-index: 1; border: 1px solid var(--border-color); }
+body.dark-mode #map { filter: grayscale(100%) invert(90%) contrast(90%); }
+
+.toast {
+    position: fixed; bottom: 40px; right: 40px;
+    background: var(--text-main); color: var(--bg-color);
+    padding: 18px 30px; border-radius: 16px;
+    font-weight: 600; box-shadow: var(--shadow-lg);
+    opacity: 0; transform: translateY(30px);
+    transition: 0.5s ease; z-index: 9999;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer {
+    background: #0f172a; color: #94a3b8;
+    text-align: center; padding: 4rem 2rem; margin-top: auto;
+}
+
+/* =========================================
+   10. АДАПТИВНІСТЬ
+   ========================================= */
+@media (max-width: 992px) {
+    .about-content, .contact-container { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+    .about-stats { justify-content: center; }
+    .about-image { order: -1; }
+    header { flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
+    nav { gap: 1.2rem; }
+}
+
+.hidden { display: none !important; }
